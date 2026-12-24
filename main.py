@@ -20,8 +20,10 @@ LINE = (
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    created = not os.path.isdir(out_dir)
     os.makedirs(out_dir, exist_ok=True)
-    os.chmod(out_dir, 0o755)
+    if created:
+        os.chmod(out_dir, 0o755)
     out_path = os.path.join(out_dir, "entry.txt")
     fd, tmp_path = tempfile.mkstemp(dir=out_dir, prefix=".entry.", suffix=".tmp")
     try:
